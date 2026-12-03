@@ -2,7 +2,6 @@ import { useState } from 'react'
 
 type Milestone = { id: string; title: string; period: string; theme: string; summary: string; growth: string; skills: string[]; related: string }
 const milestones: Milestone[] = [
-  { id: 'games', title: 'Building game worlds', period: '2019 → present', theme: 'Creative foundations', summary: 'Freelance Roblox development: gameplay, interfaces, backend logic, multiplayer systems, and working with teams and stakeholders.', growth: 'Turning creative ideas into interactive experiences—and learning to build for other people.', skills: ['Luau', 'Product thinking', 'Collaboration'], related: '#experience' },
   { id: 'engineering', title: 'Learning the fundamentals', period: '2023 → present', theme: 'Engineering foundations', summary: 'Computer Engineering at Concordia connects programming with digital hardware, networks, databases, and control systems.', growth: 'Building a structured understanding of what happens beneath the interface.', skills: ['Computer engineering', 'Systems thinking'], related: '#about' },
   { id: 'fpga', title: 'Thinking in hardware', period: '2024', theme: 'Digital systems', summary: 'A VHDL occupancy monitor brought counting logic, capacity alerts, RTL design, and simulation together on an FPGA project.', growth: 'Moving from software instructions to hardware behavior, verification, and constraints.', skills: ['VHDL', 'FPGA', 'Verification'], related: '#projects' },
   { id: 'hovercraft', title: 'Making code move', period: '2024–2025', theme: 'Physical systems', summary: 'Leading an autonomous hovercraft team connected sensor-guided navigation, embedded control, physical design, and repeated testing. The team placed third in maze traversal.', growth: 'Learning that a working physical system takes iteration, integration, and coordinated effort.', skills: ['Embedded control', 'Testing', 'Team leadership'], related: '#projects' },
@@ -17,21 +16,21 @@ const milestones: Milestone[] = [
 ]
 
 const connections: [string, string][] = [
-  ['games', 'engineering'], ['engineering', 'fpga'], ['engineering', 'hovercraft'],
-  ['games', 'hackathons'], ['fpga', 'robot'], ['hovercraft', 'robot'],
+  ['engineering', 'fpga'], ['engineering', 'hovercraft'],
+  ['fpga', 'robot'], ['hovercraft', 'robot'],
   ['engineering', 'network'], ['network', 'applications'], ['hackathons', 'applications'],
   ['applications', 'data'], ['robot', 'ieee'], ['applications', 'ieee'],
   ['data', 'cmhc'], ['ieee', 'ongoing'], ['robot', 'ongoing'], ['fpga', 'ongoing'],
 ]
 
 export default function Journey() {
-  const [selected, setSelected] = useState('games')
+  const [selected, setSelected] = useState('engineering')
   const index = milestones.findIndex(node => node.id === selected)
   const current = milestones[index]
   const neighbors = new Set(connections.filter(pair => pair.includes(selected)).flat())
   const position = (id: string) => { const i = milestones.findIndex(n => n.id === id); return { x: (i % 4) * 25 + 12.5, y: Math.floor(i / 4) * 33.333 + 16.666 } }
   return <section className="journey-section" id="visualize" aria-labelledby="journey-title"><div className="section shell">
-    <div className="section-heading"><div><p className="eyebrow">MY JOURNEY / CONNECT THE DOTS</p><h2 id="journey-title">Growth isn’t a straight line.</h2></div><p>From building games to connecting systems<br />and helping teams bring ideas to life.</p></div>
+    <div className="section-heading"><div><p className="eyebrow">MY JOURNEY / CONNECT THE DOTS</p><h2 id="journey-title">Growth isn’t a straight line.</h2></div><p>From studying engineering to connecting systems<br />and helping teams bring ideas to life.</p></div>
     <div className="journey-intro"><p>Select a node to explore the experience and the skills it helped me develop.</p><span><i aria-hidden="true" /> Selected experience <i className="connected-dot" aria-hidden="true" /> Connected experience</span></div>
     <div className="journey-layout"><div className="journey-network" role="group" aria-label="Interactive map of Hanish’s development; nodes follow broad periods, and connections represent shared skills">
       <svg className="journey-connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{connections.map(([from, to]) => { const start = position(from); const end = position(to); return <line key={`${from}-${to}`} x1={start.x} y1={start.y} x2={end.x} y2={end.y} className={from === selected || to === selected ? 'active' : ''} /> })}</svg>
